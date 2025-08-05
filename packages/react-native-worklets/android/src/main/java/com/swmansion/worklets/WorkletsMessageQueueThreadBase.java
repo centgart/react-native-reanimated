@@ -52,7 +52,7 @@ public abstract class WorkletsMessageQueueThreadBase implements MessageQueueThre
   @SuppressWarnings("CallToPrintStackTrace")
   public void quitSynchronous() {
     try {
-      Field mIsFinished = messageQueueThread.getClass().getDeclaredField("mIsFinished");
+      Field mIsFinished = messageQueueThread.getClass().getDeclaredField("isFinished");
       mIsFinished.setAccessible(true);
       mIsFinished.set(messageQueueThread, true);
       mIsFinished.setAccessible(false);
